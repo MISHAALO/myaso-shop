@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ======= MYASO SHOP — Palette: dark charcoal + deep red accent ======= */
+  :root {
+    --background: 30 8% 97%;
+    --foreground: 20 15% 12%;
+
+    --card: 30 10% 99%;
+    --card-foreground: 20 15% 12%;
+
+    --popover: 30 10% 99%;
+    --popover-foreground: 20 15% 12%;
+
+    --primary: 5 75% 42%;        /* deep red — мясо */
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 30 20% 94%;
+    --secondary-foreground: 20 15% 20%;
+
+    --muted: 30 12% 92%;
+    --muted-foreground: 20 8% 50%;
+
+    --accent: 20 60% 30%;        /* тёмный коричнево-красный */
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 30 10% 85%;
+    --input: 30 10% 85%;
+    --ring: 5 75% 42%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 20 12% 8%;
+    --foreground: 30 8% 88%;
+
+    --card: 20 12% 10%;
+    --card-foreground: 30 8% 88%;
+
+    --popover: 20 12% 10%;
+    --popover-foreground: 30 8% 88%;
+
+    --primary: 5 70% 52%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 20 12% 16%;
+    --secondary-foreground: 30 8% 80%;
+
+    --muted: 20 10% 14%;
+    --muted-foreground: 30 6% 55%;
+
+    --accent: 15 55% 40%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 20 10% 18%;
+    --input: 20 10% 18%;
+    --ring: 5 70% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Satoshi', 'Inter', sans-serif;
+  }
+  h1, h2, h3 {
+    font-family: 'Cabinet Grotesk', 'Satoshi', sans-serif;
+    font-weight: 700;
+  }
+}
+
+/* Scroll */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary));
+  border-radius: 3px;
+}
+
+/* Status badges */
+.status-новый      { @apply bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300; }
+.status-в-обработке { @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300; }
+.status-выполнен   { @apply bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300; }
+.status-отменён    { @apply bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300; }
